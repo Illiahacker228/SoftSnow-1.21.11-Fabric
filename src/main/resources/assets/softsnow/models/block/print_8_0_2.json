@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:block/thin_block",
+ "textures": {
+  "print": "softsnow:block/print",
+  "particle": "softsnow:block/snow"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    8,
+    1.5
+   ],
+   "to": [
+    7.5,
+    8.05,
+    5.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#print"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    8,
+    5.5
+   ],
+   "to": [
+    5,
+    8.05,
+    6.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#print"
+    }
+   }
+  }
+ ]
+}
