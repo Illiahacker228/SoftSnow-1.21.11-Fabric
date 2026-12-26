@@ -19,24 +19,21 @@ public class ConfigScreen extends Screen {
     @Override
     protected void init() {
         Config c = Config.get();
-        int x = width / 2 - 110, y = 40;
-        slider(x, y, "Высота снега (8 = полблока)", 0, 8, c.amount, v -> c.amount = v);
-        slider(x, y += 24, "Радиус вокруг игрока", 16, 64, c.radius, v -> c.radius = v);
-        toggle(x, y += 24, () -> "Погода: " + switch (c.weather) {
-            case OFF -> "обычная"; case SNOWFALL -> "снегопад"; case BLIZZARD -> "метель";
-        }, () -> c.weather = Config.Weather.values()[(c.weather.ordinal() + 1) % 3]);
-        toggle(x, y += 24, () -> "Снег под травой: " + (c.underGrass ? "да" : "нет"),
-                () -> c.underGrass = !c.underGrass);
-        toggle(x, y += 24, () -> "Следы: " + switch (c.footprints) {
-            case OFF -> "выкл"; case PLAYERS -> "только игроки"; case ALL -> "все существа";
-        }, () -> c.footprints = Config.Footprints.values()[(c.footprints.ordinal() + 1) % 3]);
-        toggle(x, y += 24, () -> "Следы засыпает: " + switch (c.healing) {
-            case OFF -> "нет"; case SLOW -> "медленно"; case FAST -> "быстро";
-        }, () -> c.healing = Config.Healing.values()[(c.healing.ordinal() + 1) % 3]);
-        toggle(x, y += 24, () -> "Где снег: " + (c.everywhere ? "везде" : "холодные биомы"),
-                () -> c.everywhere = !c.everywhere);
+        int x = width / 2 - 110, y = 32;
+        slider(x, y, "Высота снега", 1, 8, c.height, v -> c.height = v);
+        slider(x, y += 22, "Радиус", 16, 64, c.radius, v -> c.radius = v);
+        slider(x, y += 22, "След держится, сек", 10, 600, c.printSeconds, v -> c.printSeconds = v);
+        toggle(x, y += 22, () -> "Следы: " + switch (c.prints) {
+            case OFF -> "выкл"; case ME -> "только мои"; case PLAYERS -> "всех игроков"; case ALL -> "всех существ";
+        }, () -> c.prints = Config.Prints.values()[(c.prints.ordinal() + 1) % 4]);
+        toggle(x, y += 22, () -> "Форма: " + (c.drifts ? "сугробы" : "ровный"), () -> c.drifts = !c.drifts);
+        toggle(x, y += 22, () -> "Падающий снег: " + switch (c.sky) {
+            case OFF -> "нет"; case SNOWFALL -> "снегопад"; case BLIZZARD -> "метель";
+        }, () -> c.sky = Config.Weather.values()[(c.sky.ordinal() + 1) % 3]);
+        toggle(x, y += 22, () -> "Где снег: " + (c.coldOnly ? "холодные биомы" : "везде"), () -> c.coldOnly = !c.coldOnly);
+        toggle(x, y += 22, () -> "Снег под травой: " + (c.underGrass ? "да" : "нет"), () -> c.underGrass = !c.underGrass);
         addRenderableWidget(Button.builder(Component.literal("Готово"), b -> onClose())
-                .bounds(x, y + 32, 220, 20).build());
+                .bounds(x, y + 24, 220, 20).build());
     }
 
     private void toggle(int x, int y, Supplier<String> label, Runnable action) {

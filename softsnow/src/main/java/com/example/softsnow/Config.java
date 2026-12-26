@@ -7,18 +7,17 @@ import java.nio.file.Path;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class Config {
-    public enum Footprints { OFF, PLAYERS, ALL }
+    public enum Prints { OFF, ME, PLAYERS, ALL }
     public enum Weather { OFF, SNOWFALL, BLIZZARD }
-    public enum Healing { OFF, SLOW, FAST }
 
-    public volatile int amount = 8;          // 0..8 пикселей
+    public volatile int height = 2;          // 1..8 пикселей
     public volatile int radius = 32;         // 16..64 блока
-    public volatile int footprintDepth = 3;  // 1..7
-    public volatile boolean everywhere = true;
+    public volatile int printSeconds = 60;   // сколько держится след
+    public volatile boolean drifts = false;
+    public volatile boolean coldOnly = false;
     public volatile boolean underGrass = true;
-    public volatile Weather weather = Weather.SNOWFALL;
-    public volatile Footprints footprints = Footprints.ALL;
-    public volatile Healing healing = Healing.SLOW;
+    public volatile Prints prints = Prints.ME;
+    public volatile Weather sky = Weather.OFF;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("softsnow.json");
@@ -36,12 +35,11 @@ public class Config {
             System.err.println("[softsnow] config load failed: " + e);
         }
         Config c = instance;
-        c.amount = Math.max(0, Math.min(8, c.amount));
+        c.height = Math.max(1, Math.min(8, c.height));
         c.radius = Math.max(16, Math.min(64, c.radius));
-        c.footprintDepth = Math.max(1, Math.min(7, c.footprintDepth));
-        if (c.footprints == null) c.footprints = Footprints.ALL;
-        if (c.weather == null) c.weather = Weather.SNOWFALL;
-        if (c.healing == null) c.healing = Healing.SLOW;
+        c.printSeconds = Math.max(10, Math.min(600, c.printSeconds));
+        if (c.prints == null) c.prints = Prints.ME;
+        if (c.sky == null) c.sky = Weather.OFF;
         save();
     }
 

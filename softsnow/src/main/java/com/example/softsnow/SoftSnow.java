@@ -1,6 +1,9 @@
 package com.example.softsnow;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.client.renderer.BiomeColors;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.material.PushReaction;
 
 public class SoftSnow implements ClientModInitializer {
     public static Block SNOW;
+    public static SimpleParticleType FOOTPRINT;
 
     @Override
     public void onInitializeClient() {
@@ -33,6 +37,9 @@ public class SoftSnow implements ClientModInitializer {
         BlockRenderLayerMap.putBlock(SNOW, ChunkSectionLayer.CUTOUT);
         ColorProviderRegistry.BLOCK.register((state, view, pos, tint) ->
                 view != null && pos != null ? BiomeColors.getAverageGrassColor(view, pos) : 0xFF8EB971, SNOW);
+        FOOTPRINT = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
+                Identifier.fromNamespaceAndPath("softsnow", "footprint"), FabricParticleTypes.simple());
+        ParticleFactoryRegistry.getInstance().register(FOOTPRINT, FootprintParticle.Provider::new);
         ClientTickEvents.END_CLIENT_TICK.register(SnowLogic::tick);
     }
 }
