@@ -1,0 +1,468 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "level": "1",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "slab"
+   },
+   "apply": {
+    "model": "softsnow:block/slab_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "north"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "east"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "south"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "shape": "west"
+   },
+   "apply": {
+    "model": "softsnow:block/stairs_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "shape": "grass"
+   },
+   "apply": {
+    "model": "softsnow:block/snow_grass"
+   }
+  }
+ ]
+}
