@@ -22,7 +22,11 @@ public class ConfigScreen extends Screen {
         int x = width / 2 - 110, y = 40;
         slider(x, y, "Высота снега (8 = полблока)", 0, 8, c.amount, v -> c.amount = v);
         slider(x, y += 24, "Радиус вокруг игрока", 16, 64, c.radius, v -> c.radius = v);
-        slider(x, y += 24, "Глубина следов", 1, 7, c.footprintDepth, v -> c.footprintDepth = v);
+        toggle(x, y += 24, () -> "Погода: " + switch (c.weather) {
+            case OFF -> "обычная"; case SNOWFALL -> "снегопад"; case BLIZZARD -> "метель";
+        }, () -> c.weather = Config.Weather.values()[(c.weather.ordinal() + 1) % 3]);
+        toggle(x, y += 24, () -> "Снег под травой: " + (c.underGrass ? "да" : "нет"),
+                () -> c.underGrass = !c.underGrass);
         toggle(x, y += 24, () -> "Следы: " + switch (c.footprints) {
             case OFF -> "выкл"; case PLAYERS -> "только игроки"; case ALL -> "все существа";
         }, () -> c.footprints = Config.Footprints.values()[(c.footprints.ordinal() + 1) % 3]);

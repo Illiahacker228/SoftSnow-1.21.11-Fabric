@@ -6,6 +6,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -22,7 +25,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class SnowLogic {
     private static final int COLUMNS_PER_TICK = 200;
-    private static final Map<UUID, BlockPos> LAST = new HashMap<>();
+    private static final Map<UUID, Vec3> LAST = new HashMap<>();
+    private static final Map<UUID, Boolean> RIGHT = new HashMap<>();
 
     private static final Set<BlockPos> PLACED = new HashSet<>();
     private static ClientLevel world;
@@ -34,6 +38,7 @@ public final class SnowLogic {
             world = level;
             PLACED.clear();
             LAST.clear();
+            RIGHT.clear();
         }
         if (level == null || client.player == null || client.isPaused()) return;
         if (level.dimension() != Level.OVERWORLD) return;
@@ -45,7 +50,7 @@ public final class SnowLogic {
                 BlockState state = level.getBlockState(pos);
                 if (!state.is(SoftSnow.SNOW)) return true;
                 if (c.amount > 0 && state.canSurvive(level, pos)) return false;
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                level.setBlock(pos, without(state), Block.UPDATE_CLIENTS);
                 return true;
             });
         }
@@ -59,6 +64,7 @@ public final class SnowLogic {
         }
 
         RandomSource random = level.getRandom();
+        weather(level, client.player.blockPosition(), c, random);
         for (int i = 0; i < COLUMNS_PER_TICK; i++) {
             int x = client.player.getBlockX() + random.nextInt(c.radius * 2 + 1) - c.radius;
             int z = client.player.getBlockZ() + random.nextInt(c.radius * 2 + 1) - c.radius;
@@ -66,16 +72,43 @@ public final class SnowLogic {
         }
     }
 
+    /** След ставится через каждый шаг, ноги чередуются. */
     private static void step(ClientLevel level, Entity e, Config c) {
         if (!e.onGround() || e.isSpectator()) return;
-        BlockPos pos = e.blockPosition().immutable();
+        Vec3 now = e.position();
+        Vec3 last = LAST.get(e.getUUID());
+        if (last != null && now.distanceToSqr(last) < 0.6) return;
         if (LAST.size() > 4096) LAST.clear();
-        if (pos.equals(LAST.put(e.getUUID(), pos))) return;
+        LAST.put(e.getUUID(), now);
+        boolean right = !RIGHT.getOrDefault(e.getUUID(), false);
+        RIGHT.put(e.getUUID(), right);
+        BlockPos pos = e.blockPosition();
         BlockState state = level.getBlockState(pos);
         if (!state.is(SoftSnow.SNOW)) return;
-        int now = state.getValue(SoftSnowBlock.LEVEL);
-        int next = Math.max(1, now - c.footprintDepth);
-        if (next != now) level.setBlock(pos, state.setValue(SoftSnowBlock.LEVEL, next), Block.UPDATE_CLIENTS);
+        int print = 1 + Direction.fromYRot(e.getYRot()).get2DDataValue() + (right ? 4 : 0);
+        level.setBlock(pos, state.setValue(SoftSnowBlock.PRINT, print).setValue(SoftSnowBlock.GRASS, false),
+                Block.UPDATE_CLIENTS);
+    }
+
+    /** Что остаётся на месте нашего снега. */
+    private static BlockState without(BlockState state) {
+        return state.getValue(SoftSnowBlock.GRASS)
+                ? Blocks.SHORT_GRASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
+    }
+
+    private static void weather(ClientLevel level, BlockPos center, Config c, RandomSource random) {
+        if (c.weather == Config.Weather.OFF) return;
+        boolean blizzard = c.weather == Config.Weather.BLIZZARD;
+        int count = blizzard ? 90 : 14;
+        int range = blizzard ? 12 : 18;
+        for (int i = 0; i < count; i++) {
+            double x = center.getX() + random.nextInt(range * 2 + 1) - range + random.nextDouble();
+            double y = center.getY() + random.nextInt(blizzard ? 7 : 10) - (blizzard ? 1 : 0);
+            double z = center.getZ() + random.nextInt(range * 2 + 1) - range + random.nextDouble();
+            if (!level.canSeeSky(BlockPos.containing(x, y, z))) continue;
+            double wind = blizzard ? 0.45 + random.nextDouble() * 0.2 : 0.01;
+            level.addParticle(ParticleTypes.SNOWFLAKE, x, y, z, wind, blizzard ? -0.05 : -0.04, wind * 0.4);
+        }
     }
 
     private static void column(ClientLevel level, int x, int z, Config c, RandomSource random) {
@@ -86,22 +119,25 @@ public final class SnowLogic {
 
         if (state.is(SoftSnow.SNOW)) {
             if (c.amount == 0) {
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                level.setBlock(pos, without(state), Block.UPDATE_CLIENTS);
                 return;
             }
             int chance = c.healing == Config.Healing.FAST ? 15 : 120;
             if (c.healing == Config.Healing.OFF || random.nextInt(chance) != 0) return;
             int now = state.getValue(SoftSnowBlock.LEVEL);
-            int next = now + Integer.signum(target(x, z, c.amount) - now);
-            if (next != now) level.setBlock(pos, state.setValue(SoftSnowBlock.LEVEL, next), Block.UPDATE_CLIENTS);
+            BlockState next = state.setValue(SoftSnowBlock.LEVEL, now + Integer.signum(target(x, z, c.amount) - now))
+                    .setValue(SoftSnowBlock.PRINT, 0);          // след засыпало
+            if (next != state) level.setBlock(pos, next, Block.UPDATE_CLIENTS);
             return;
         }
 
-        if (c.amount == 0 || !(state.isAir())) return;
+        boolean grass = c.underGrass && state.is(Blocks.SHORT_GRASS);
+        if (c.amount == 0 || !(state.isAir() || grass)) return;
         if (!c.everywhere && !level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel())) return;
         if (level.getBrightness(LightLayer.BLOCK, pos) >= 10) return;
         BlockState snow = SoftSnow.SNOW.defaultBlockState()
-                .setValue(SoftSnowBlock.LEVEL, target(x, z, c.amount));
+                .setValue(SoftSnowBlock.LEVEL, target(x, z, c.amount))
+                .setValue(SoftSnowBlock.GRASS, grass);
         if (snow.canSurvive(level, pos)) {
             level.setBlock(pos, snow, Block.UPDATE_CLIENTS);
             PLACED.add(pos);

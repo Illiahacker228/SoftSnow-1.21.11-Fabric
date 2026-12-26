@@ -8,12 +8,15 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public class Config {
     public enum Footprints { OFF, PLAYERS, ALL }
+    public enum Weather { OFF, SNOWFALL, BLIZZARD }
     public enum Healing { OFF, SLOW, FAST }
 
     public volatile int amount = 8;          // 0..8 пикселей
     public volatile int radius = 32;         // 16..64 блока
     public volatile int footprintDepth = 3;  // 1..7
-    public volatile boolean everywhere = false;
+    public volatile boolean everywhere = true;
+    public volatile boolean underGrass = true;
+    public volatile Weather weather = Weather.SNOWFALL;
     public volatile Footprints footprints = Footprints.ALL;
     public volatile Healing healing = Healing.SLOW;
 
@@ -37,6 +40,7 @@ public class Config {
         c.radius = Math.max(16, Math.min(64, c.radius));
         c.footprintDepth = Math.max(1, Math.min(7, c.footprintDepth));
         if (c.footprints == null) c.footprints = Footprints.ALL;
+        if (c.weather == null) c.weather = Weather.SNOWFALL;
         if (c.healing == null) c.healing = Healing.SLOW;
         save();
     }

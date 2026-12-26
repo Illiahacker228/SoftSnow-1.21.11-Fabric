@@ -1,28 +1,708 @@
 {
-  "variants": {
-    "level=1": {
-      "model": "softsnow:block/soft_snow_1"
-    },
-    "level=2": {
-      "model": "softsnow:block/soft_snow_2"
-    },
-    "level=3": {
-      "model": "softsnow:block/soft_snow_3"
-    },
-    "level=4": {
-      "model": "softsnow:block/soft_snow_4"
-    },
-    "level=5": {
-      "model": "softsnow:block/soft_snow_5"
-    },
-    "level=6": {
-      "model": "softsnow:block/soft_snow_6"
-    },
-    "level=7": {
-      "model": "softsnow:block/soft_snow_7"
-    },
-    "level=8": {
-      "model": "softsnow:block/soft_snow_8"
-    }
+ "multipart": [
+  {
+   "when": {
+    "grass": "true"
+   },
+   "apply": {
+    "model": "softsnow:block/snow_grass"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_1"
+   }
+  },
+  {
+   "when": {
+    "level": "1",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_2"
+   }
+  },
+  {
+   "when": {
+    "level": "2",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_3"
+   }
+  },
+  {
+   "when": {
+    "level": "3",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_4"
+   }
+  },
+  {
+   "when": {
+    "level": "4",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_5"
+   }
+  },
+  {
+   "when": {
+    "level": "5",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_6"
+   }
+  },
+  {
+   "when": {
+    "level": "6",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_7"
+   }
+  },
+  {
+   "when": {
+    "level": "7",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "0"
+   },
+   "apply": {
+    "model": "softsnow:block/soft_snow_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "1"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "2"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "3"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "4"
+   },
+   "apply": {
+    "model": "softsnow:block/print_l_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "5"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "6"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "7"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_8"
+   }
+  },
+  {
+   "when": {
+    "level": "8",
+    "print": "8"
+   },
+   "apply": {
+    "model": "softsnow:block/print_r_8",
+    "y": 90
+   }
   }
+ ]
 }

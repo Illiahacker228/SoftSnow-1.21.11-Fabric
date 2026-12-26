@@ -1,6 +1,10 @@
 package com.example.softsnow;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +29,10 @@ public class SoftSnow implements ClientModInitializer {
                 BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.SNOW)
                         .strength(0.1F).sound(SoundType.SNOW).replaceable()
                         .noOcclusion().pushReaction(PushReaction.DESTROY)));
+        // трава, торчащая из снега: прозрачность и цвет биома
+        BlockRenderLayerMap.putBlock(SNOW, ChunkSectionLayer.CUTOUT);
+        ColorProviderRegistry.BLOCK.register((state, view, pos, tint) ->
+                view != null && pos != null ? BiomeColors.getAverageGrassColor(view, pos) : 0xFF8EB971, SNOW);
         ClientTickEvents.END_CLIENT_TICK.register(SnowLogic::tick);
     }
 }
